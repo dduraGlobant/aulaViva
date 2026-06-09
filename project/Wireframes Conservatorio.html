@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wireframes · App Horarios Conservatorio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#2c2a26;
+    --ink-soft:#7a766c;
+    --paper:#f6f2e8;
+    --paper-2:#efe9da;
+    --line:#cdc6b4;
+    --frame:#3a382f;
+    --accent:#e0982f;
+    --accent-ink:#b06f12;
+    --font-ui:'Patrick Hand', system-ui, sans-serif;
+    --font-head:'Caveat', cursive;
+    --rad: 14px 8px 16px 9px / 9px 15px 8px 16px;
+    --pad: 1;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{
+    font-family:var(--font-ui);
+    color:var(--ink);
+    background-color:#efe9da;
+    background-image:
+      linear-gradient(#e3ddcc 1px, transparent 1px),
+      linear-gradient(90deg, #e3ddcc 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-font-smoothing:antialiased;
+  }
+  body[data-grid="off"]{ background-image:none; }
+  body[data-font="clean"]{
+    --font-ui:'Gaegu', system-ui, sans-serif;
+    --font-head:'Gaegu', system-ui, sans-serif;
+  }
+  body[data-sketch="off"]{ --rad:10px; }
+
+  /* ---------- top bar ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    background:rgba(246,242,232,.92);
+    backdrop-filter:blur(4px);
+    border-bottom:2px solid var(--ink);
+    padding:14px 22px 0;
+  }
+  .brand{ display:flex; align-items:baseline; gap:20px; flex-wrap:wrap; line-height:1.1; }
+  .brand h1{
+    font-family:var(--font-head); font-weight:700;
+    font-size:28px; margin:0; letter-spacing:.5px; white-space:nowrap; padding-right:8px;
+  }
+  .brand .sub{ font-size:16px; color:var(--ink-soft); }
+  .tabs{ display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; }
+  .tab{
+    font-family:var(--font-ui); font-size:18px; cursor:pointer;
+    background:transparent; color:var(--ink);
+    border:2px solid var(--ink); border-bottom:none;
+    border-radius:12px 12px 0 0; padding:8px 16px 10px;
+    transform:translateY(2px); transition:transform .08s;
+  }
+  .tab:hover{ background:var(--paper-2); }
+  .tab[aria-selected="true"]{
+    background:var(--accent); transform:translateY(0);
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);
+  }
+
+  /* ---------- canvas ---------- */
+  main{ padding:30px 26px 90px; max-width:1500px; margin:0 auto; }
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+  .screen-head{ margin:0 0 6px; }
+  .screen-head h2{ font-family:var(--font-head); font-size:34px; margin:0; }
+  .screen-head p{ margin:2px 0 0; color:var(--ink-soft); font-size:17px; max-width:60ch; }
+
+  .row{ display:flex; gap:38px; flex-wrap:wrap; align-items:flex-start; margin-top:26px; }
+  .variant{ display:flex; flex-direction:column; gap:12px; }
+  .variant > .vlabel{ max-width:340px; }
+  .vlabel .pill{
+    display:inline-block; white-space:nowrap; font-family:var(--font-head); font-size:20px; font-weight:700;
+    background:var(--ink); color:var(--paper); padding:1px 12px 3px; border-radius:20px;
+  }
+  .vlabel .desc{ font-size:15px; color:var(--ink-soft); margin-top:4px; line-height:1.3; }
+
+  /* ---------- frames ---------- */
+  .phone{
+    width:312px; background:#fffdf8; border:3px solid var(--frame);
+    border-radius:34px; padding:12px 12px 16px; box-shadow:6px 7px 0 rgba(44,42,38,.12);
+  }
+  .phone .statusbar{ display:flex; justify-content:space-between; align-items:center; padding:2px 12px 8px; color:var(--ink-soft); font-size:13px; }
+  .phone .statusbar .dots{ display:flex; gap:4px; }
+  .phone .statusbar .dots i{ width:6px;height:6px;border-radius:50%;background:var(--ink-soft);display:block; }
+  .win{
+    width:700px; max-width:100%; background:#fffdf8; border:3px solid var(--frame);
+    border-radius:14px; overflow:hidden; box-shadow:6px 7px 0 rgba(44,42,38,.12);
+  }
+  .win .bar{ display:flex; align-items:center; gap:7px; padding:9px 14px; border-bottom:2px solid var(--ink); background:var(--paper-2); }
+  .win .bar i{ width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);display:block; }
+  .win .bar .addr{ margin-left:8px; font-size:14px; color:var(--ink-soft); }
+  .scr{ padding:16px; }
+  .phone .scr{ padding:10px 8px; }
+
+  /* ---------- wireframe primitives ---------- */
+  .box{ border:2px solid var(--ink); border-radius:var(--rad); background:var(--paper); }
+  .soft{ border:2px solid var(--ink-soft); border-radius:var(--rad); }
+  .t{ height:9px; background:var(--line); border-radius:5px; display:block; }
+  .t.lg{ height:13px; }
+  .t.dk{ background:#b8b0a0; }
+  .stack{ display:flex; flex-direction:column; }
+  .stack.g4>*+*{ margin-top:4px; } .stack.g6>*+*{ margin-top:6px; }
+  .stack.g8>*+*{ margin-top:8px; } .stack.g10>*+*{ margin-top:10px; }
+  .stack.g14>*+*{ margin-top:14px; } .stack.g18>*+*{ margin-top:18px; }
+  .rowx{ display:flex; gap:10px; }
+  .rowx.wrap{ flex-wrap:wrap; }
+  .between{ justify-content:space-between; align-items:center; }
+  .center{ align-items:center; }
+  .grow{ flex:1; }
+
+  .h-hand{ font-family:var(--font-head); font-weight:700; line-height:1; }
+  .h1{ font-size:30px; } .h2{ font-size:24px; } .h3{ font-size:20px; }
+  .lbl{ font-size:15px; color:var(--ink-soft); }
+  .txt{ font-size:16px; }
+  .mut{ color:var(--ink-soft); }
+
+  .field{ border:2px solid var(--ink-soft); border-radius:9px; background:#fff; padding:9px 12px; display:flex; align-items:center; gap:8px; color:var(--ink-soft); font-size:16px; min-height:42px; }
+  .field .ico{ width:16px;height:16px;border:2px solid var(--ink-soft);border-radius:4px; flex:none; }
+  .btn{ font-family:var(--font-ui); font-size:17px; border:2px solid var(--ink); background:var(--paper); border-radius:11px; padding:9px 16px; cursor:default; display:inline-flex; align-items:center; gap:8px; justify-content:center; }
+  .btn.solid{ background:var(--accent); box-shadow:2px 3px 0 rgba(44,42,38,.18); }
+  .btn.ghost{ border-color:var(--ink-soft); color:var(--ink-soft); background:transparent; }
+  .btn.block{ width:100%; }
+  .btn.sm{ font-size:15px; padding:6px 12px; }
+
+  .chip{ border:2px solid var(--ink-soft); border-radius:20px; padding:3px 12px 4px; font-size:15px; display:inline-flex; align-items:center; gap:6px; }
+  .chip.on{ background:var(--accent); border-color:var(--ink); }
+  .chip.free{ border-color:#3f8f5b; color:#2f7547; }
+  .chip.busy{ border-color:#c1583f; color:#a8462e; }
+
+  .img{ border:2px solid var(--ink-soft); border-radius:var(--rad); background-color:#fbf8f0;
+    background-image:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--ink-soft) calc(50% - 1px), var(--ink-soft) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(to top left, transparent calc(50% - 1px), var(--ink-soft) calc(50% - 1px), var(--ink-soft) calc(50% + 1px), transparent calc(50% + 1px));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .avatar{ width:64px;height:64px;border-radius:50%; border:2px solid var(--ink-soft); background:#fbf8f0;
+    background-image:radial-gradient(circle at 50% 38%, var(--ink-soft) 9px, transparent 10px), radial-gradient(circle at 50% 95%, var(--ink-soft) 17px, transparent 18px);
+    flex:none; }
+  .avatar.sm{ width:40px;height:40px; }
+  .avatar.lg{ width:92px;height:92px; }
+
+  .note{ font-family:var(--font-head); font-size:19px; color:var(--accent-ink); line-height:1.05; display:flex; align-items:flex-start; gap:4px; max-width:280px; }
+  .note::before{ content:"✦"; font-size:14px; transform:translateY(2px); }
+  .note.arr::before{ content:"↳"; }
+
+  .nav-tab{ display:flex; justify-content:space-around; border-top:2px solid var(--ink); padding-top:8px; margin-top:10px; }
+  .nav-tab .ni{ display:flex; flex-direction:column; align-items:center; gap:3px; font-size:12px; color:var(--ink-soft); }
+  .nav-tab .ni b{ width:22px;height:22px;border:2px solid var(--ink-soft);border-radius:6px; display:block; }
+  .nav-tab .ni.on{ color:var(--accent-ink); }
+  .nav-tab .ni.on b{ border-color:var(--accent-ink); background:var(--accent); }
+
+  .side{ width:120px; border-right:2px solid var(--ink); padding:14px 10px; display:flex; flex-direction:column; gap:9px; background:var(--paper-2); }
+  .side .si{ display:flex; align-items:center; gap:8px; font-size:15px; color:var(--ink-soft); padding:5px 6px; border-radius:8px; }
+  .side .si b{ width:16px;height:16px;border:2px solid var(--ink-soft);border-radius:4px; display:block; flex:none; }
+  .side .si.on{ background:var(--accent); color:var(--ink); border:2px solid var(--ink); }
+  .side .si.on b{ border-color:var(--ink); }
+
+  /* schedule grid */
+  .cal{ display:grid; border:2px solid var(--ink); border-radius:8px; overflow:hidden; }
+  .cal .cell{ border-right:1px solid var(--line); border-bottom:1px solid var(--line); min-height:34px; padding:3px; font-size:12px; }
+  .cal .hh{ background:var(--paper-2); font-size:12px; color:var(--ink-soft); display:flex; align-items:center; justify-content:center; min-height:auto; padding:5px 2px; font-weight:700; }
+  .cal .th{ background:var(--paper-2); border-bottom:2px solid var(--ink); text-align:center; font-size:13px; padding:6px 2px; font-weight:700; }
+  .blk{ border-radius:6px; padding:3px 5px; font-size:11px; line-height:1.1; height:100%; border:1.5px solid var(--ink); }
+  .blk.a{ background:#f4d9a6; } .blk.b{ background:#cfe3d4; } .blk.c{ background:#d9def2; } .blk.d{ background:#f0d2cc; }
+
+  .legend{ display:flex; gap:14px; flex-wrap:wrap; font-size:14px; color:var(--ink-soft); align-items:center; }
+  .legend i{ width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink); display:inline-block; vertical-align:-2px; margin-right:5px; }
+
+  .roomcard{ border:2px solid var(--ink); border-radius:var(--rad); padding:10px; display:flex; flex-direction:column; gap:7px; background:#fffdf8; }
+  .maproom{ border:2px solid var(--ink); border-radius:7px; padding:7px 8px; font-size:13px; display:flex; flex-direction:column; gap:5px; min-height:62px; }
+  .maproom.free{ background:#d8ecdf; } .maproom.busy{ background:#f1d8d1; } .maproom.soon{ background:#f6eccf; }
+  .dot{ width:9px;height:9px;border-radius:50%; display:inline-block; }
+  .dot.g{ background:#3f8f5b; } .dot.r{ background:#c1583f; } .dot.y{ background:#d39a2e; }
+
+  .hr{ height:0; border-top:2px dashed var(--line); margin:4px 0; }
+  .legend-note{ margin-top:30px; font-size:14px; color:var(--ink-soft); display:flex; gap:8px; align-items:center; }
+  .legend-note .k{ font-family:var(--font-head); color:var(--accent-ink); font-size:17px; }
+
+  /* ---- roles ---- */
+  .rolectl{ display:flex; margin-left:auto; border:2px solid var(--ink); border-radius:22px; overflow:hidden; align-self:center; }
+  .roleb{ font-family:var(--font-ui); font-size:16px; border:none; background:transparent; padding:6px 16px; cursor:pointer; color:var(--ink); }
+  .roleb.on{ background:var(--accent); color:var(--ink); box-shadow:inset 0 -2px 0 rgba(0,0,0,.12); }
+  .tabs[data-role]{ display:none; }
+  body[data-role="profe"] #tabs-profe{ display:flex; }
+  body[data-role="padre"] #tabs-padre{ display:flex; }
+
+  /* ---- timeline steps ---- */
+  .steps{ display:flex; flex-direction:column; }
+  .step{ display:flex; gap:11px; }
+  .step .mk{ display:flex; flex-direction:column; align-items:center; }
+  .step .mk b{ width:18px;height:18px;border-radius:50%;border:2px solid var(--ink-soft); background:#fff; flex:none; }
+  .step .mk i{ width:2px; flex:1; background:var(--line); min-height:16px; display:block; }
+  .step:last-child .mk i{ display:none; }
+  .step.done .mk b{ background:var(--accent); border-color:var(--ink); }
+  .step.now .mk b{ border-color:var(--accent-ink); box-shadow:0 0 0 3px rgba(224,152,47,.28); }
+  .step .bd{ padding-bottom:14px; }
+  .step.pend{ opacity:.5; }
+
+  /* ---- districts / segmented ---- */
+  .bmap{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .stars{ color:var(--accent-ink); font-size:14px; letter-spacing:1px; white-space:nowrap; }
+  .seg{ display:flex; border:2px solid var(--ink-soft); border-radius:9px; overflow:hidden; }
+  .seg > span{ flex:1; text-align:center; padding:6px 8px; font-size:14px; color:var(--ink-soft); border-right:2px solid var(--ink-soft); white-space:nowrap; }
+  .seg > span:last-child{ border-right:none; }
+  .seg > span.on{ background:var(--accent); color:var(--ink); }
+
+  /* tweaks mount */
+  #tweak-root{ position:fixed; inset:0; pointer-events:none; z-index:60; }
+  #tweak-root > *{ pointer-events:auto; }
+</style>
+</head>
+<body data-grid="on" data-font="hand" data-sketch="on" data-role="profe">
+
+<header class="top">
+  <div class="brand">
+    <h1>Aula Viva</h1>
+    <span class="sub">Wireframes · Clases de música por Berlín · app de profes + familias</span>
+    <div class="rolectl" id="rolectl">
+      <button class="roleb on" data-role="profe">🎻 Profe</button>
+      <button class="roleb" data-role="padre">👪 Familia</button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" data-role="profe" id="tabs-profe">
+    <button class="tab" aria-selected="true" data-target="s-login">1 · Login</button>
+    <button class="tab" aria-selected="false" data-target="s-home">2 · Inicio</button>
+    <button class="tab" aria-selected="false" data-target="s-solicitudes">3 · Solicitudes</button>
+    <button class="tab" aria-selected="false" data-target="s-audicion">4 · Audición</button>
+    <button class="tab" aria-selected="false" data-target="s-horario">5 · Horario</button>
+    <button class="tab" aria-selected="false" data-target="s-reservar">6 · Reservar</button>
+    <button class="tab" aria-selected="false" data-target="s-aulas">7 · Aulas Berlín</button>
+    <button class="tab" aria-selected="false" data-target="s-perfil">8 · Perfil</button>
+  </div>
+  <div class="tabs" role="tablist" data-role="padre" id="tabs-padre">
+    <button class="tab" aria-selected="true" data-target="s-alta">1 · Alta alumno</button>
+    <button class="tab" aria-selected="false" data-target="s-buscar">2 · Buscar profe</button>
+    <button class="tab" aria-selected="false" data-target="s-mi-solicitud">3 · Mi solicitud</button>
+    <button class="tab" aria-selected="false" data-target="s-agenda">4 · Agenda</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ 1. LOGIN ============ -->
+  <section class="screen active" id="s-login" data-role="profe">
+    <div class="screen-head">
+      <h2>1 · Acceso (usuario y contraseña)</h2>
+      <p>Solo profesores por ahora. Tres maneras de plantear la entrada — desde lo más simple en móvil hasta una versión web con imagen.</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Móvil simple</span><div class="desc">Tarjeta centrada, lo mínimo para entrar rápido.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g14" style="padding:22px 16px 18px;">
+            <div class="stack g6" style="align-items:center; margin-top:10px;">
+              <div class="img" style="width:58px;height:58px;border-radius:50%;"></div>
+              <div class="h-hand h2">Aula Viva</div>
+              <span class="lbl">Conservatorio de música</span>
+            </div>
+            <div class="stack g10" style="margin-top:8px;">
+              <span class="lbl">Usuario</span>
+              <div class="field"><span class="ico"></span>nombre.apellido</div>
+              <span class="lbl">Contraseña</span>
+              <div class="field"><span class="ico"></span>••••••••</div>
+            </div>
+            <button class="btn solid block">Entrar</button>
+            <div style="text-align:center;"><span class="lbl">¿Olvidaste tu contraseña?</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Web partida</span><div class="desc">Escritorio: foto de la sala a un lado, formulario al otro.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/acceso</span></div>
+          <div style="display:flex; min-height:300px;">
+            <div class="img" style="flex:1; border:none; border-right:2px solid var(--ink); border-radius:0; min-height:300px;"></div>
+            <div class="scr stack g14" style="flex:1; justify-content:center; padding:26px;">
+              <div class="h-hand h2">Bienvenido de nuevo</div>
+              <span class="lbl">Accede con tu cuenta del conservatorio</span>
+              <div class="stack g10" style="margin-top:4px;">
+                <div class="field"><span class="ico"></span>Usuario</div>
+                <div class="field"><span class="ico"></span>Contraseña</div>
+              </div>
+              <div class="rowx between center">
+                <span class="chip"><span class="ico" style="width:14px;height:14px;"></span>Recordarme</span>
+                <span class="lbl">Ayuda</span>
+              </div>
+              <button class="btn solid block">Entrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Móvil de marca</span><div class="desc">Logo grande arriba, botón enorme. Carácter del centro.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr" style="padding:0;">
+            <div class="img" style="height:150px;border-radius:24px 24px 0 0;border:none;border-bottom:2px solid var(--ink); display:flex; align-items:center; justify-content:center;">
+              <span class="h-hand h1" style="color:var(--accent-ink); background:rgba(255,253,248,.85); padding:2px 12px; border-radius:10px;">Aula Viva ♪</span>
+            </div>
+            <div class="stack g12" style="padding:20px 16px;">
+              <div class="field" style="min-height:46px;"><span class="ico"></span>Usuario</div>
+              <div class="field" style="min-height:46px;"><span class="ico"></span>Contraseña</div>
+              <button class="btn solid block" style="font-size:19px; padding:13px;">Entrar</button>
+              <div class="note arr" style="margin:0 auto;">Sin registro: lo crea el admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="legend-note"><span class="k">Nota →</span> Las cuentas las da el administrador; el profe no se registra solo. Recuperación de contraseña por email.</div>
+  </section>
+
+  <!-- ============ 2. INICIO ============ -->
+  <section class="screen" id="s-home" data-role="profe">
+    <div class="screen-head">
+      <h2>2 · Inicio / Panel del día</h2>
+      <p>Lo primero al entrar. ¿Qué tengo hoy, qué hay libre, y accesos rápidos a reservar o ver mi horario?</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Móvil “mi día”</span><div class="desc">Saludo, próxima clase destacada y clases de hoy en lista.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g12">
+            <div class="rowx between center">
+              <div class="stack g4"><span class="h-hand h3">Hola, Marta 👋</span><span class="lbl">Martes · 9 jun</span></div>
+              <div class="avatar sm"></div>
+            </div>
+            <div class="box" style="padding:11px; background:#fbeccd;">
+              <span class="lbl">Próxima clase · en 25 min</span>
+              <div class="rowx between center" style="margin-top:5px;">
+                <div class="stack g4"><b class="txt">Violín · Grado 3</b><span class="lbl">Aula 12 · 10:00–10:45</span></div>
+                <button class="btn sm">Ver</button>
+              </div>
+            </div>
+            <span class="lbl">Hoy</span>
+            <div class="stack g8">
+              <div class="box" style="padding:9px;"><div class="rowx between"><b class="txt">10:00 · Violín G3</b><span class="lbl">Aula 12</span></div></div>
+              <div class="box" style="padding:9px;"><div class="rowx between"><b class="txt">12:00 · Cámara</b><span class="lbl">Sala B</span></div></div>
+              <div class="box" style="padding:9px;"><div class="rowx between"><b class="txt">17:00 · Violín G1</b><span class="lbl">Aula 12</span></div></div>
+            </div>
+            <div class="rowx" style="gap:8px;">
+              <button class="btn solid grow sm">+ Reservar</button>
+              <button class="btn grow sm">Mi horario</button>
+            </div>
+            <div class="nav-tab">
+              <div class="ni on"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni"><b></b>Reservar</div><div class="ni"><b></b>Aulas</div><div class="ni"><b></b>Perfil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Panel web</span><div class="desc">Barra lateral + agenda del día y disponibilidad de aulas ahora.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/inicio</span></div>
+          <div style="display:flex; min-height:330px;">
+            <div class="side">
+              <div class="h-hand h3" style="padding:0 4px 4px;">Aula Viva</div>
+              <div class="si on"><b></b>Inicio</div>
+              <div class="si"><b></b>Mi horario</div>
+              <div class="si"><b></b>Reservar</div>
+              <div class="si"><b></b>Aulas y salas</div>
+              <div class="si"><b></b>Perfil</div>
+            </div>
+            <div class="scr stack g14 grow">
+              <div class="rowx between center">
+                <div class="h-hand h2">Buenos días, Marta</div>
+                <span class="chip on">Martes 9 jun</span>
+              </div>
+              <div class="rowx" style="gap:14px;">
+                <div class="box grow" style="padding:12px;"><span class="lbl">Clases hoy</span><div class="h-hand h1">4</div></div>
+                <div class="box grow" style="padding:12px;"><span class="lbl">Horas esta semana</span><div class="h-hand h1">18</div></div>
+                <div class="box grow" style="padding:12px;"><span class="lbl">Reservas activas</span><div class="h-hand h1">2</div></div>
+              </div>
+              <div class="rowx" style="gap:14px; align-items:stretch;">
+                <div class="box grow" style="padding:12px;">
+                  <span class="lbl">Agenda de hoy</span>
+                  <div class="stack g6" style="margin-top:8px;">
+                    <div class="rowx center" style="gap:10px;"><b class="lbl" style="width:48px;">10:00</b><span class="blk a grow" style="height:auto;padding:5px 7px;">Violín G3 · Aula 12</span></div>
+                    <div class="rowx center" style="gap:10px;"><b class="lbl" style="width:48px;">12:00</b><span class="blk b grow" style="height:auto;padding:5px 7px;">Cámara · Sala B</span></div>
+                    <div class="rowx center" style="gap:10px;"><b class="lbl" style="width:48px;">17:00</b><span class="blk a grow" style="height:auto;padding:5px 7px;">Violín G1 · Aula 12</span></div>
+                  </div>
+                </div>
+                <div class="box" style="padding:12px; width:190px;">
+                  <span class="lbl">Libres ahora</span>
+                  <div class="stack g6" style="margin-top:8px;">
+                    <div class="rowx between"><span class="txt">Aula 5</span><span class="dot g"></span></div>
+                    <div class="rowx between"><span class="txt">Aula 9</span><span class="dot g"></span></div>
+                    <div class="rowx between"><span class="txt">Sala A</span><span class="dot r"></span></div>
+                    <div class="rowx between"><span class="txt">Sala B</span><span class="dot y"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Móvil tarjetas</span><div class="desc">Todo en bloques tocables, incluida la solicitud de cambio.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="h-hand h3">Marta · Violín</div>
+            <div class="box" style="padding:12px; background:#fbeccd;"><span class="lbl">Ahora</span><div class="h-hand h3">Libre hasta las 10:00</div></div>
+            <div class="rowx" style="gap:10px;">
+              <div class="box grow" style="padding:12px; text-align:center;"><div class="h-hand h2">4</div><span class="lbl">clases hoy</span></div>
+              <div class="box grow" style="padding:12px; text-align:center;"><div class="h-hand h2">2</div><span class="lbl">reservas</span></div>
+            </div>
+            <div class="box" style="padding:12px;"><div class="rowx between center"><b class="txt">Solicitudes</b><span class="chip busy">1 pendiente</span></div></div>
+            <div class="rowx wrap" style="gap:8px;">
+              <button class="btn sm">📅 Horario</button>
+              <button class="btn sm">+ Reservar</button>
+              <button class="btn sm">🚪 Aulas</button>
+              <button class="btn sm">✎ Cambio</button>
+            </div>
+            <div class="nav-tab">
+              <div class="ni on"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni"><b></b>Reservar</div><div class="ni"><b></b>Perfil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 3. HORARIO ============ -->
+  <section class="screen" id="s-horario" data-role="profe">
+    <div class="screen-head">
+      <h2>5 · Horario / Agenda</h2>
+      <p>El propio y el de otros profes. ¿Rejilla semanal estilo calendario, o lista por días en el móvil?</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Rejilla semanal (web)</span><div class="desc">Vista clásica: días × horas con bloques de clase de colores.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/horario</span></div>
+          <div class="scr stack g10">
+            <div class="rowx between center">
+              <div class="h-hand h2">Mi semana</div>
+              <div class="rowx" style="gap:6px;"><button class="btn sm ghost">‹</button><span class="chip on">9–13 jun</span><button class="btn sm ghost">›</button></div>
+            </div>
+            <div class="cal" id="cal-week"></div>
+            <div class="legend"><span><i class="" style="background:#f4d9a6;"></i>Violín</span><span><i style="background:#cfe3d4;"></i>Cámara</span><span><i style="background:#d9def2;"></i>Audición</span><span><i style="background:#f0d2cc;"></i>Reserva propia</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Agenda por día (móvil)</span><div class="desc">Desplazas el día, ves la línea de tiempo en lista.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Mi horario</span><span class="chip on">Mar 9</span></div>
+            <div class="rowx wrap" style="gap:5px;">
+              <span class="chip">L</span><span class="chip on">M</span><span class="chip">X</span><span class="chip">J</span><span class="chip">V</span>
+            </div>
+            <div class="stack g8" style="margin-top:2px;">
+              <div class="rowx" style="gap:9px;"><b class="lbl" style="width:42px; padding-top:8px;">10:00</b><div class="box grow" style="padding:9px; background:#f4d9a6;"><b class="txt">Violín · Grado 3</b><div class="lbl">Aula 12 · 45 min</div></div></div>
+              <div class="rowx" style="gap:9px;"><b class="lbl" style="width:42px; padding-top:8px;">11:00</b><div class="soft grow" style="padding:9px; color:var(--ink-soft);">Libre</div></div>
+              <div class="rowx" style="gap:9px;"><b class="lbl" style="width:42px; padding-top:8px;">12:00</b><div class="box grow" style="padding:9px; background:#cfe3d4;"><b class="txt">Música de cámara</b><div class="lbl">Sala B · 60 min</div></div></div>
+              <div class="rowx" style="gap:9px;"><b class="lbl" style="width:42px; padding-top:8px;">17:00</b><div class="box grow" style="padding:9px; background:#f4d9a6;"><b class="txt">Violín · Grado 1</b><div class="lbl">Aula 12 · 45 min</div></div></div>
+            </div>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni on"><b></b>Horario</div><div class="ni"><b></b>Reservar</div><div class="ni"><b></b>Perfil</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Comparar profes (web)</span><div class="desc">Selector de profesor para ver el horario de otros y cruzar huecos.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/horario/otros</span></div>
+          <div class="scr stack g10">
+            <div class="rowx between center">
+              <div class="rowx" style="gap:7px;"><span class="chip on">Yo</span><span class="chip">+ J. Pérez</span><span class="chip">+ L. Sanz</span></div>
+              <span class="lbl">Solapando huecos libres</span>
+            </div>
+            <div class="cal" id="cal-compare"></div>
+            <div class="note">Bordes punteados = huecos libres comunes para quedar/ensayar</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. RESERVAR ============ -->
+  <section class="screen" id="s-reservar" data-role="profe">
+    <div class="screen-head">
+      <h2>6 · Reservar aula o sala de conciertos</h2>
+      <p>El profe reserva libre según disponibilidad. ¿Paso a paso guiado, rejilla de horas, o lista de salas con huecos?</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Paso a paso (móvil)</span><div class="desc">Fecha → tipo (aula/sala) → hueco → confirmar. Difícil equivocarse.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx center" style="gap:6px;"><span class="dot y"></span><span class="dot y"></span><span class="dot" style="background:var(--line);"></span><span class="lbl">Paso 2 de 3</span></div>
+            <span class="h-hand h3">¿Qué necesitas?</span>
+            <div class="stack g8">
+              <div class="box" style="padding:11px; background:#fbeccd;"><div class="rowx between center"><b class="txt">🎻 Aula de clase</b><span class="chip">12 libres</span></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><b class="txt">🎼 Sala de conciertos</b><span class="chip">2 libres</span></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><b class="txt">🎹 Aula con piano</b><span class="chip">4 libres</span></div></div>
+            </div>
+            <span class="lbl">Duración</span>
+            <div class="rowx" style="gap:7px;"><span class="chip">30’</span><span class="chip on">45’</span><span class="chip">1 h</span><span class="chip">2 h</span></div>
+            <button class="btn solid block">Ver huecos →</button>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni on"><b></b>Reservar</div><div class="ni"><b></b>Perfil</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Rejilla de horas (web)</span><div class="desc">Eliges sala arriba y tocas las franjas verdes libres del día.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/reservar</span></div>
+          <div class="scr stack g10">
+            <div class="rowx between center">
+              <div class="rowx" style="gap:7px;"><span class="chip on">Sala A</span><span class="chip">Sala B</span><span class="chip">Aula 5</span><span class="chip">Aula 12</span></div>
+              <span class="chip on">Jue 11 jun</span>
+            </div>
+            <div class="stack g6" id="slot-grid"></div>
+            <div class="rowx between center">
+              <div class="legend"><span class="chip free">libre</span><span class="chip busy">ocupado</span><span class="chip on">tu selección</span></div>
+              <button class="btn solid">Reservar 16:00–17:00</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Lista de salas (móvil)</span><div class="desc">Salas ordenadas por próximo hueco; reservas de un toque.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Reservar</span><span class="chip">Hoy ▾</span></div>
+            <div class="field"><span class="ico"></span>Buscar aula o sala…</div>
+            <div class="stack g8">
+              <div class="box" style="padding:11px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Aula 5 · piano</b><span class="lbl">Libre desde 11:00</span></div><button class="btn solid sm">Reservar</button></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Sala B · cámara</b><span class="lbl">Libre desde 13:00</span></div><button class="btn solid sm">Reservar</button></div></div>
+              <div class="box" style="padding:11px; opacity:.6;"><div class="rowx between center"><div class="stack g4"><b class="txt">Sala A · conciertos</b><span class="lbl">Ocupada todo el día</span></div><button class="btn sm ghost">Lista</button></div></div>
+            </div>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni on"><b></b>Reservar</div><div class="ni"><b></b>Perfil</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 5. AULAS Y SALAS ============ -->
+  <section class="screen" id="s-aulas" data-role="profe">
+    <div class="screen-head">
+      <h2>7 · Aulas por Berlín — dónde dar clase</h2>
+      <p>300 aulas en escuelas convencionales y escuelas de música por toda la ciudad. El profe ve disponibilidad y zona; la familia indica su preferencia. ¿Lista filtrable, mapa por distritos o tarjetas?</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Lista con filtros (web)</span><div class="desc">Filtra por tipo, capacidad y equipamiento (piano, atriles…).</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/aulas</span></div>
+          <div style="display:flex; min-height:300px;">
+            <div class="side" style="width:160px;">
+              <span class="lbl">Distrito</span>
+              <div class="si on"><b></b>Mitte</div>
+              <div class="si"><b></b>Kreuzberg</div>
+              <div class="si"><b></b>Neukölln</div>
+              <div class="si"><b></b>Pankow</div>
+              <div class="hr"></div>
+              <span class="lbl">Tipo de centro</span>
+              <div class="rowx wrap" style="gap:5px;"><span class="chip on" style="font-size:13px;">Esc. música</span><span class="chip" style="font-size:13px;">Esc. normal</span></div>
+              <div class="hr"></div>
+              <span class="lbl">Equipamiento</span>
+              <div class="rowx wrap" style="gap:5px;"><span class="chip" style="font-size:13px;">Piano</span><span class="chip" style="font-size:13px;">Libres ahora</span></div>
+            </div>
+            <div class="scr stack g8 grow">
+              <div class="rowx between center"><span class="h-hand h3">38 aulas en Mitte</span><span class="lbl">Ordenar: más cerca ▾</span></div>
+              <div class="box" style="padding:10px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Musikschule Mitte · Aula 5</b><span class="lbl">🎹 Piano · esc. música · 0,4 km</span></div><span class="chip free"><span class="dot g"></span>libre</span></div></div>
+              <div class="box" style="padding:10px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Grundschule am Park</b><span class="lbl">🏫 Esc. normal · Mitte · 1,1 km</span></div><span class="chip free"><span class="dot g"></span>libre</span></div></div>
+              <div class="box" style="padding:10px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Musikschule Mitte · Aula 9</b><span class="lbl">Atriles · esc. música · 0,4 km</span></div><span class="chip busy"><span class="dot y"></span>libre 16:00</span></div></div>
+              <div class="box" style="padding:10px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Konzertsaal Mitte</b><span class="lbl">🎼 Conciertos · cap. 200</span></div><span class="chip busy"><span class="dot r"></span>ocupada</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Mapa por distritos</span><div class="desc">Berlín por zonas; el número = aulas con hueco hoy. Tocas un distrito y ves la lista.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/mapa</span></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Berlín · aulas libres hoy</span><div class="legend"><span><span class="dot g"></span> muchas</span><span><span class="dot y"></span> pocas</span><span><span class="dot r"></span> ninguna</span></div></div>
+            <div class="bmap">
+              <div class="maproom free"><b>Pankow</b><span class="rowx center" style="gap:5px;"><span class="dot g"></span>12 libres</span></div>
+              <div class="maproom free"><b>Mitte</b><span class="rowx center" style="gap:5px;"><span class="dot g"></span>18 libres</span></div>
+              <div class="maproom soon"><b>Lichtenberg</b><span class="rowx center" style="gap:5px;"><span class="dot y"></span>4 libres</span></div>
+              <div class="maproom soon"><b>Charlottenb.</b><span class="rowx center" style="gap:5px;"><span class="dot y"></span>5 libres</span></div>
+              <div class="maproom free"><b>Friedrichsh.</b><span class="rowx center" style="gap:5px;"><span class="dot g"></span>9 libres</span></div>
+              <div class="maproom busy"><b>Kreuzberg</b><span class="rowx center" style="gap:5px;"><span class="dot r"></span>completo</span></div>
+              <div class="maproom free"><b>Schöneberg</b><span class="rowx center" style="gap:5px;"><span class="dot g"></span>7 libres</span></div>
+              <div class="maproom soon"><b>Neukölln</b><span class="rowx center" style="gap:5px;"><span class="dot y"></span>3 libres</span></div>
+              <div class="maproom free"><b>Tempelhof</b><span class="rowx center" style="gap:5px;"><span class="dot g"></span>6 libres</span></div>
+            </div>
+            <div class="note">Cada aula está en una escuela normal o una escuela de música</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Tarjetas con foto (móvil)</span><div class="desc">Más visual: foto, estado y “reservar” en cada tarjeta.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Aulas cerca</span><span class="chip on">Mitte ▾</span></div>
+            <div class="roomcard">
+              <div class="img" style="height:80px;"></div>
+              <div class="rowx between center"><div class="stack g4"><b class="txt">Musikschule Mitte · A5</b><span class="lbl">🎹 Piano · esc. música · 0,4 km</span></div><span class="chip free"><span class="dot g"></span>libre</span></div>
+            </div>
+            <div class="roomcard">
+              <div class="img" style="height:80px;"></div>
+              <div class="rowx between center"><div class="stack g4"><b class="txt">Grundschule am Park</b><span class="lbl">🏫 Esc. normal · 1,1 km</span></div><span class="chip busy"><span class="dot y"></span>16:00</span></div>
+            </div>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni"><b></b>Reservar</div><div class="ni on"><b></b>Aulas</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 6. PERFIL ============ -->
+  <section class="screen" id="s-perfil" data-role="profe">
+    <div class="screen-head">
+      <h2>8 · Perfil del profesor</h2>
+      <p>Foto, instrumento/especialidad, asignaturas, aulas habituales y horas semanales. ¿Vista de tarjeta o ficha editable?</p>
+    </div>
+    <div class="row">
+
+      <!-- A -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Tarjeta (móvil)</span><div class="desc">Resumen de un vistazo con datos clave y botón de editar.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g12">
+            <div class="stack g6" style="align-items:center; margin-top:4px;">
+              <div class="avatar lg"></div>
+              <div class="h-hand h2">Marta Ruiz</div>
+              <span class="chip on">🎻 Violín · especialidad</span>
+            </div>
+            <div class="rowx" style="gap:10px;">
+              <div class="box grow" style="padding:11px; text-align:center;"><div class="h-hand h2">18 h</div><span class="lbl">semanales</span></div>
+              <div class="box grow" style="padding:11px; text-align:center;"><div class="h-hand h2">5</div><span class="lbl">asignaturas</span></div>
+            </div>
+            <div class="box" style="padding:11px;"><span class="lbl">Asignaturas</span><div class="rowx wrap" style="gap:6px; margin-top:6px;"><span class="chip">Violín G1</span><span class="chip">Violín G3</span><span class="chip">Cámara</span><span class="chip">Orquesta</span></div></div>
+            <div class="box" style="padding:11px;"><span class="lbl">Metodología</span><div class="rowx wrap" style="gap:6px; margin-top:6px;"><span class="chip on">Suzuki</span><span class="chip">Presencial</span><span class="chip">Individual</span></div></div>
+            <div class="box" style="padding:11px;"><span class="lbl">Zonas donde da clase</span><div class="rowx wrap" style="gap:6px; margin-top:6px;"><span class="chip">Mitte</span><span class="chip">Pankow</span></div></div>
+            <div class="box" style="padding:11px;"><span class="lbl">Material habitual</span><div class="stack g4" style="margin-top:6px;"><span class="txt">· Método Suzuki vol. 1–3</span><span class="txt">· Partituras propias</span></div></div>
+            <button class="btn block">✎ Editar perfil</button>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni"><b></b>Horario</div><div class="ni"><b></b>Reservar</div><div class="ni on"><b></b>Perfil</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Ficha editable (web)</span><div class="desc">Foto y datos a la izquierda, campos por secciones a la derecha.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/perfil</span></div>
+          <div style="display:flex; min-height:300px;">
+            <div class="scr stack g8" style="width:210px; border-right:2px solid var(--ink); align-items:center; background:var(--paper-2);">
+              <div class="avatar lg"></div>
+              <button class="btn sm ghost">Cambiar foto</button>
+              <div class="h-hand h3">Marta Ruiz</div>
+              <span class="chip on">🎻 Violín</span>
+              <div class="hr" style="width:100%;"></div>
+              <div class="stack g4" style="width:100%;"><span class="lbl">Horas semanales</span><div class="h-hand h2">18 h</div></div>
+            </div>
+            <div class="scr stack g12 grow">
+              <div class="rowx between center"><span class="h-hand h2">Editar datos</span><button class="btn solid sm">Guardar</button></div>
+              <div class="stack g6"><span class="lbl">Especialidad / instrumento</span><div class="field">Violín</div></div>
+              <div class="stack g6"><span class="lbl">Asignaturas</span><div class="rowx wrap" style="gap:6px;"><span class="chip on">Violín G1 ✕</span><span class="chip on">Violín G3 ✕</span><span class="chip on">Cámara ✕</span><span class="chip ghost">+ añadir</span></div></div>
+              <div class="stack g6"><span class="lbl">Zonas donde da clase (Berlín)</span><div class="rowx wrap" style="gap:6px;"><span class="chip on">Mitte ✕</span><span class="chip on">Pankow ✕</span><span class="chip ghost">+ añadir</span></div></div>
+              <div class="stack g6"><span class="lbl">Metodología</span><div class="rowx wrap" style="gap:8px;"><span class="seg" style="max-width:230px;"><span class="on">Suzuki</span><span>Tradicional</span></span><span class="seg" style="max-width:230px;"><span class="on">Presencial</span><span>Online</span></span><span class="seg" style="max-width:230px;"><span class="on">Individual</span><span>Grupo</span></span></div></div>
+              <div class="stack g6"><span class="lbl">Material que usa</span><div class="field" style="min-height:54px; align-items:flex-start;">Método Suzuki vol. 1–3 · partituras propias · app de audio</div></div>
+              <div class="stack g6"><span class="lbl">Email de contacto</span><div class="field">marta.ruiz@aulaviva.es</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Perfil público (móvil)</span><div class="desc">Cómo lo ven otros profes al mirar su horario / contacto.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr" style="padding:0;">
+            <div class="img" style="height:90px; border:none; border-bottom:2px solid var(--ink); border-radius:24px 24px 0 0;"></div>
+            <div class="stack g10" style="padding:0 16px 16px; margin-top:-40px;">
+              <div class="avatar lg" style="margin:0 auto; background-color:#fff;"></div>
+              <div style="text-align:center;"><div class="h-hand h2">Marta Ruiz</div><span class="lbl">🎻 Violín · Cuerda</span></div>
+              <div class="rowx" style="gap:8px;"><button class="btn solid grow sm">Ver su horario</button><button class="btn grow sm">Mensaje</button></div>
+              <div class="box" style="padding:11px;"><span class="lbl">Imparte</span><div class="rowx wrap" style="gap:6px; margin-top:6px;"><span class="chip">Violín G1</span><span class="chip">Violín G3</span><span class="chip">Cámara</span></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between"><span class="lbl">Aulas</span><b class="txt">Aula 12 · Sala B</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="legend-note"><span class="k">Recordatorio →</span> El profe configura su metodología, zonas de Berlín y material; gestiona las solicitudes entrantes y reserva aula. El admin mantiene el catálogo de 300 aulas.</div>
+  </section>
+
+  <!-- ============ 3. SOLICITUDES (profe) ============ -->
+  <section class="screen" id="s-solicitudes" data-role="profe">
+    <div class="screen-head">
+      <h2>3 · Solicitudes de clase (profe)</h2>
+      <p>La familia elige al profe y envía una solicitud con el cuestionario del alumno. El profe la revisa, acepta o rechaza — y si acepta, propone una audición.</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Bandeja (móvil)</span><div class="desc">Lista de solicitudes entrantes con lo esencial; toca para abrir.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Solicitudes</span><span class="chip busy">3 nuevas</span></div>
+            <div class="rowx" style="gap:6px;"><span class="chip on">Nuevas</span><span class="chip">Aceptadas</span><span class="chip">Archivadas</span></div>
+            <div class="box" style="padding:11px; background:#fbeccd;"><div class="stack g4"><div class="rowx between center"><b class="txt">Lukas M. · 7 años</b><span class="chip" style="font-size:13px;">nueva</span></div><span class="lbl">🎻 Violín · principiante · Mitte</span></div></div>
+            <div class="box" style="padding:11px;"><div class="stack g4"><div class="rowx between center"><b class="txt">Sofia W. · 10 años</b><span class="lbl">2 d</span></div><span class="lbl">🎹 Piano · 1 año · Pankow</span></div></div>
+            <div class="box" style="padding:11px;"><div class="stack g4"><div class="rowx between center"><b class="txt">Anna K. · 6 años</b><span class="lbl">3 d</span></div><span class="lbl">🎻 Violín · sin experiencia · Mitte</span></div></div>
+            <div class="nav-tab"><div class="ni"><b></b>Inicio</div><div class="ni on"><b></b>Solicit.</div><div class="ni"><b></b>Horario</div><div class="ni"><b></b>Perfil</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Detalle + cuestionario (web)</span><div class="desc">Toda la info que rellenó la familia, y las acciones del profe.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/solicitudes/lukas</span></div>
+          <div class="scr stack g12">
+            <div class="rowx between center"><div class="rowx center" style="gap:12px;"><div class="avatar"></div><div class="stack g4"><span class="h-hand h2">Lukas Meyer · 7 años</span><span class="lbl">Solicitud recibida hace 2 h</span></div></div><span class="chip busy">Pendiente</span></div>
+            <div class="rowx" style="gap:14px; align-items:stretch;">
+              <div class="box grow" style="padding:12px;"><span class="lbl">Cuestionario del alumno</span>
+                <div class="stack g6" style="margin-top:8px;">
+                  <div class="rowx between"><span class="lbl">Instrumento</span><b class="txt">Violín</b></div>
+                  <div class="rowx between"><span class="lbl">Experiencia previa</span><b class="txt">Ninguna</b></div>
+                  <div class="rowx between"><span class="lbl">Objetivo</span><b class="txt">Hobby</b></div>
+                  <div class="rowx between"><span class="lbl">Zona preferida</span><b class="txt">Mitte</b></div>
+                  <div class="rowx between"><span class="lbl">Disponibilidad</span><b class="txt">Tardes L–X</b></div>
+                </div>
+              </div>
+              <div class="box" style="padding:12px; width:200px;"><span class="lbl">Familia</span>
+                <div class="stack g6" style="margin-top:8px;"><b class="txt">Klara Meyer</b><span class="lbl">📞 +49 30 …</span><span class="lbl">✉ klara@…</span><div class="hr"></div><span class="chip free"><span class="dot g"></span>Consintió fotos/vídeo</span></div>
+              </div>
+            </div>
+            <div class="rowx wrap" style="gap:10px;"><button class="btn solid">Aceptar y proponer audición →</button><button class="btn ghost">Rechazar</button><button class="btn">Pedir más datos</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Decisión rápida (móvil)</span><div class="desc">Resumen y dos botones grandes; lo demás en “ver ficha”.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g12" style="padding-top:18px;">
+            <div class="stack g6" style="align-items:center;"><div class="avatar lg"></div><div class="h-hand h2">Lukas · 7</div><span class="chip on">🎻 Violín · principiante</span></div>
+            <div class="box" style="padding:11px;"><div class="stack g6"><div class="rowx between"><span class="lbl">Objetivo</span><b class="txt">Hobby</b></div><div class="rowx between"><span class="lbl">Zona</span><b class="txt">Mitte</b></div><div class="rowx between"><span class="lbl">Disponible</span><b class="txt">Tardes L–X</b></div></div></div>
+            <div class="rowx" style="gap:10px;"><button class="btn ghost grow">✕ Rechazar</button><button class="btn solid grow">✓ Aceptar</button></div>
+            <div style="text-align:center;"><span class="lbl">Ver ficha completa</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 4. AUDICIÓN (profe) ============ -->
+  <section class="screen" id="s-audicion" data-role="profe">
+    <div class="screen-head">
+      <h2>4 · Audición / prueba de nivel (profe)</h2>
+      <p>Tras aceptar, el profe agenda una audición para conocer al alumno: propone día, hora y aula, y la familia confirma. Luego registra el resultado (nivel, grupo, metodología).</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Proponer audición (móvil)</span><div class="desc">Eliges alumno, día/hora y aula; se envía a la familia.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <span class="h-hand h3">Nueva audición</span>
+            <div class="box" style="padding:10px;"><div class="rowx between center"><div class="stack g4"><span class="lbl">Alumno</span><b class="txt">Lukas Meyer · Violín</b></div><span class="lbl">cambiar</span></div></div>
+            <span class="lbl">Día</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip">Lun 16</span><span class="chip on">Mar 17</span><span class="chip">Mié 18</span></div>
+            <span class="lbl">Hora</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip">16:00</span><span class="chip on">17:00</span><span class="chip">18:00</span></div>
+            <span class="lbl">Aula</span>
+            <div class="field"><span class="ico"></span>Musikschule Mitte · A5</div>
+            <button class="btn solid block">Enviar propuesta a la familia</button>
+            <div class="note arr">La familia recibe aviso y confirma o pide otro hueco</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Audiciones agendadas (web)</span><div class="desc">Lista de próximas pruebas con su estado.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/audiciones</span></div>
+          <div class="scr stack g8">
+            <div class="rowx between center"><span class="h-hand h2">Próximas audiciones</span><button class="btn solid sm">+ Nueva</button></div>
+            <div class="box" style="padding:11px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Lukas Meyer · Violín</b><span class="lbl">Mar 17 · 17:00 · Musikschule Mitte A5</span></div><span class="chip busy"><span class="dot y"></span>esperando confirmación</span></div></div>
+            <div class="box" style="padding:11px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Sofia Wolf · Piano</b><span class="lbl">Mié 18 · 16:00 · Konzertsaal Mitte</span></div><span class="chip free"><span class="dot g"></span>confirmada</span></div></div>
+            <div class="box" style="padding:11px;"><div class="rowx between center"><div class="stack g4"><b class="txt">Anna Klein · Violín</b><span class="lbl">Jue 19 · 17:30 · Grundschule am Park</span></div><span class="chip free"><span class="dot g"></span>confirmada</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Resultado de la audición (móvil)</span><div class="desc">Tras la prueba: nivel, grupo y metodología, y “empezar clases”.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <span class="h-hand h3">Audición · Lukas</span>
+            <span class="lbl">Nivel observado</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip on">Iniciación</span><span class="chip">Grado 1</span><span class="chip">Grado 2</span></div>
+            <span class="lbl">Metodología propuesta</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip on">Suzuki</span><span class="chip on">Individual</span><span class="chip">Presencial</span></div>
+            <span class="lbl">Notas</span>
+            <div class="field" style="min-height:54px; align-items:flex-start;">Buen oído, motivado…</div>
+            <button class="btn solid block">Aceptar alumno y crear clases</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ P1. ALTA / CUESTIONARIO (familia) ============ -->
+  <section class="screen" id="s-alta" data-role="padre">
+    <div class="screen-head">
+      <h2>1 · Alta del alumno (familia)</h2>
+      <p>La familia rellena un cuestionario sobre el alumno y da el consentimiento de fotos/vídeos una sola vez. Con esos datos buscamos profe.</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Paso a paso (móvil)</span><div class="desc">Pocas preguntas por pantalla; barra de progreso.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx center" style="gap:6px;"><span class="dot y"></span><span class="dot y"></span><span class="dot" style="background:var(--line);"></span><span class="dot" style="background:var(--line);"></span><span class="lbl">Paso 2 de 4</span></div>
+            <span class="h-hand h3">Sobre el alumno</span>
+            <span class="lbl">Edad</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip">5</span><span class="chip">6</span><span class="chip on">7</span><span class="chip">8</span><span class="chip">9+</span></div>
+            <span class="lbl">Instrumento</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip on">🎻 Violín</span><span class="chip">🎹 Piano</span><span class="chip">🎸 Guitarra</span><span class="chip">+</span></div>
+            <span class="lbl">Experiencia musical previa</span>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip on">Ninguna</span><span class="chip">&lt;1 año</span><span class="chip">1–3 años</span></div>
+            <button class="btn solid block">Continuar →</button>
+            <div class="nav-tab"><div class="ni on"><b></b>Alta</div><div class="ni"><b></b>Buscar</div><div class="ni"><b></b>Solicitud</div><div class="ni"><b></b>Agenda</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Formulario completo (web)</span><div class="desc">Todo en una página por secciones; ideal en ordenador.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/alta</span></div>
+          <div class="scr stack g12">
+            <span class="h-hand h2">Datos del alumno</span>
+            <div class="rowx" style="gap:14px;">
+              <div class="stack g6 grow"><span class="lbl">Edad</span><div class="field">7 años</div></div>
+              <div class="stack g6 grow"><span class="lbl">Instrumento</span><div class="field">Violín</div></div>
+            </div>
+            <div class="rowx" style="gap:14px;">
+              <div class="stack g6 grow"><span class="lbl">Experiencia previa</span><div class="field">Ninguna</div></div>
+              <div class="stack g6 grow"><span class="lbl">Objetivo</span><div class="field">Hobby</div></div>
+            </div>
+            <div class="rowx" style="gap:14px;">
+              <div class="stack g6 grow"><span class="lbl">Zona/aula preferida (Berlín)</span><div class="field">Mitte</div></div>
+              <div class="stack g6 grow"><span class="lbl">Disponibilidad</span><div class="field">Tardes L–X</div></div>
+            </div>
+            <div class="stack g6"><span class="lbl">Contacto de la familia</span><div class="field">Klara Meyer · klara@… · +49 …</div></div>
+            <div class="rowx between center"><span class="chip free"><span class="ico" style="width:14px;height:14px;"></span>Acepto el uso de fotos/vídeos (ver abajo)</span><button class="btn solid">Crear alta</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Consentimiento (móvil)</span><div class="desc">Permiso global de imagen, explicado claro. Una sola vez.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g12" style="padding-top:16px;">
+            <div class="img" style="height:70px;width:70px;border-radius:50%;margin:0 auto;"></div>
+            <div style="text-align:center;"><div class="h-hand h2">Fotos y vídeos</div><span class="lbl">Permiso de imagen del alumno</span></div>
+            <div class="box" style="padding:12px;"><div class="stack g8"><span class="txt">Los profes pueden grabar pequeños vídeos de la clase con su móvil para seguir el progreso.</span><div class="hr"></div><span class="txt">· Solo uso pedagógico interno</span><span class="txt">· Nunca se publican sin avisar</span><span class="txt">· Puedes retirarlo cuando quieras</span></div></div>
+            <div class="rowx" style="gap:10px;"><span class="chip" style="flex:1;justify-content:center;">No autorizo</span><span class="chip on" style="flex:1;justify-content:center;">Autorizo</span></div>
+            <button class="btn solid block">Guardar y continuar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ P2. BUSCAR PROFE (familia) ============ -->
+  <section class="screen" id="s-buscar" data-role="padre">
+    <div class="screen-head">
+      <h2>2 · Buscar profesor (familia)</h2>
+      <p>La familia filtra por instrumento, metodología (Suzuki/tradicional, presencial/online, individual/grupo) y zona de Berlín, mira perfiles y envía una solicitud.</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Resultados (móvil)</span><div class="desc">Filtros arriba, tarjetas de profe con sus etiquetas.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="field"><span class="ico"></span>Violín · Mitte</div>
+            <div class="rowx wrap" style="gap:6px;"><span class="chip on">Suzuki</span><span class="chip">Presencial</span><span class="chip">Individual</span><span class="chip">Filtros ▾</span></div>
+            <div class="box" style="padding:11px;"><div class="rowx" style="gap:10px;"><div class="avatar sm"></div><div class="stack g4 grow"><div class="rowx between center"><b class="txt">Marta Ruiz</b><span class="stars">★★★★★</span></div><span class="lbl">🎻 Violín · Suzuki · Mitte, Pankow</span></div></div></div>
+            <div class="box" style="padding:11px;"><div class="rowx" style="gap:10px;"><div class="avatar sm"></div><div class="stack g4 grow"><div class="rowx between center"><b class="txt">Jonas Berg</b><span class="stars">★★★★☆</span></div><span class="lbl">🎻 Violín · Tradicional · Mitte</span></div></div></div>
+            <div class="nav-tab"><div class="ni"><b></b>Alta</div><div class="ni on"><b></b>Buscar</div><div class="ni"><b></b>Solicitud</div><div class="ni"><b></b>Agenda</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Filtros + lista (web)</span><div class="desc">Panel de filtros a la izquierda, resultados a la derecha.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/profes</span></div>
+          <div style="display:flex; min-height:300px;">
+            <div class="side" style="width:172px;">
+              <span class="lbl">Instrumento</span><div class="si on"><b></b>Violín</div>
+              <div class="hr"></div>
+              <span class="lbl">Metodología</span>
+              <div class="si on"><b></b>Suzuki</div><div class="si"><b></b>Tradicional</div>
+              <div class="rowx wrap" style="gap:5px;"><span class="chip on" style="font-size:13px;">Presencial</span><span class="chip" style="font-size:13px;">Online</span></div>
+              <div class="hr"></div>
+              <span class="lbl">Zona</span><div class="si on"><b></b>Mitte</div>
+            </div>
+            <div class="scr stack g8 grow">
+              <span class="h-hand h3">8 profes en Mitte</span>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><div class="rowx center" style="gap:10px;"><div class="avatar sm"></div><div class="stack g4"><b class="txt">Marta Ruiz</b><span class="lbl">🎻 Violín · Suzuki · individual</span></div></div><button class="btn solid sm">Ver perfil</button></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><div class="rowx center" style="gap:10px;"><div class="avatar sm"></div><div class="stack g4"><b class="txt">Jonas Berg</b><span class="lbl">🎻 Violín · tradicional · grupo</span></div></div><button class="btn sm">Ver perfil</button></div></div>
+              <div class="box" style="padding:11px;"><div class="rowx between center"><div class="rowx center" style="gap:10px;"><div class="avatar sm"></div><div class="stack g4"><b class="txt">Lena Frost</b><span class="lbl">🎻 Violín · Suzuki · online</span></div></div><button class="btn sm">Ver perfil</button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">C · Perfil del profe (móvil)</span><div class="desc">Lo que ve la familia antes de solicitar: metodología, zonas, material.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10" style="padding-top:14px;">
+            <div class="stack g6" style="align-items:center;"><div class="avatar lg"></div><div class="h-hand h2">Marta Ruiz</div><span class="stars">★★★★★ · 4,9</span></div>
+            <div class="rowx wrap" style="gap:6px; justify-content:center;"><span class="chip on">🎻 Violín</span><span class="chip">Suzuki</span><span class="chip">Individual</span><span class="chip">Presencial</span></div>
+            <div class="box" style="padding:11px;"><div class="rowx between"><span class="lbl">Zonas</span><b class="txt">Mitte · Pankow</b></div></div>
+            <div class="box" style="padding:11px;"><span class="lbl">Material</span><div class="stack g4" style="margin-top:4px;"><span class="txt">· Método Suzuki vol. 1–3</span></div></div>
+            <button class="btn solid block">Enviar solicitud de clase</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ P3. MI SOLICITUD (familia) ============ -->
+  <section class="screen" id="s-mi-solicitud" data-role="padre">
+    <div class="screen-head">
+      <h2>3 · Estado de la solicitud (familia)</h2>
+      <p>Tras enviarla, la familia sigue el proceso: el profe acepta, propone audición y la familia confirma.</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Seguimiento (móvil)</span><div class="desc">Línea de tiempo con el paso actual destacado.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Tu solicitud</span><span class="chip on">Violín · Marta R.</span></div>
+            <div class="steps" style="margin-top:4px;">
+              <div class="step done"><div class="mk"><b></b><i></i></div><div class="bd"><b class="txt">Solicitud enviada</b><div class="lbl">Lun 8 jun</div></div></div>
+              <div class="step done"><div class="mk"><b></b><i></i></div><div class="bd"><b class="txt">Profe la aceptó</b><div class="lbl">Mar 9 jun</div></div></div>
+              <div class="step now"><div class="mk"><b></b><i></i></div><div class="bd"><b class="txt">Audición propuesta</b><div class="lbl">Mar 17 · 17:00 · Mitte A5</div><div class="rowx" style="gap:8px;margin-top:8px;"><button class="btn solid sm">Confirmar</button><button class="btn sm ghost">Otro hueco</button></div></div></div>
+              <div class="step pend"><div class="mk"><b></b><i></i></div><div class="bd"><b class="txt">Empiezan las clases</b><div class="lbl">por confirmar</div></div></div>
+            </div>
+            <div class="nav-tab"><div class="ni"><b></b>Alta</div><div class="ni"><b></b>Buscar</div><div class="ni on"><b></b>Solicitud</div><div class="ni"><b></b>Agenda</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Detalle (web)</span><div class="desc">Estado + resumen de lo enviado + respuesta del profe.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/mi-solicitud</span></div>
+          <div class="scr stack g12">
+            <div class="rowx between center"><span class="h-hand h2">Solicitud · Lukas → Marta Ruiz</span><span class="chip busy">Audición propuesta</span></div>
+            <div class="rowx" style="gap:14px; align-items:stretch;">
+              <div class="box grow" style="padding:12px;"><span class="lbl">Audición propuesta</span><div class="stack g6" style="margin-top:8px;"><b class="txt">Martes 17 jun · 17:00</b><span class="lbl">Musikschule Mitte · Aula 5</span><div class="rowx" style="gap:8px;margin-top:6px;"><button class="btn solid sm">Confirmar</button><button class="btn sm">Proponer otro</button></div></div></div>
+              <div class="box" style="padding:12px; width:220px;"><span class="lbl">Lo que enviaste</span><div class="stack g4" style="margin-top:8px;"><span class="txt">Violín · 7 años</span><span class="txt">Sin experiencia</span><span class="txt">Zona: Mitte</span><span class="txt">Tardes L–X</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ P4. AGENDA DEL ALUMNO (familia) ============ -->
+  <section class="screen" id="s-agenda" data-role="padre">
+    <div class="screen-head">
+      <h2>4 · Agenda del alumno (familia)</h2>
+      <p>Una vez en marcha: próximas clases, aula y zona, y avisos. La familia ve dónde y cuándo es cada clase.</p>
+    </div>
+    <div class="row">
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">A · Próximas clases (móvil)</span><div class="desc">Lista sencilla con aula y un recordatorio arriba.</div></div>
+        <div class="phone">
+          <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h3">Lukas · Violín</span><div class="avatar sm"></div></div>
+            <div class="box" style="padding:11px; background:#fbeccd;"><span class="lbl">Próxima clase · mañana</span><div class="h-hand h3">Mar 17 · 17:00</div><span class="lbl">Musikschule Mitte · Aula 5 · con Marta</span></div>
+            <span class="lbl">Esta semana</span>
+            <div class="box" style="padding:9px;"><div class="rowx between"><b class="txt">Mar · 17:00 Violín</b><span class="lbl">Mitte A5</span></div></div>
+            <div class="box" style="padding:9px;"><div class="rowx between"><b class="txt">Jue · 17:00 Violín</b><span class="lbl">Mitte A5</span></div></div>
+            <div class="nav-tab"><div class="ni"><b></b>Alta</div><div class="ni"><b></b>Buscar</div><div class="ni"><b></b>Solicitud</div><div class="ni on"><b></b>Agenda</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="variant">
+        <div class="vlabel"><span class="pill">B · Semana (web)</span><div class="desc">Vista de calendario con las clases del alumno y su aula.</div></div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span class="addr">aulaviva.es/agenda</span></div>
+          <div class="scr stack g10">
+            <div class="rowx between center"><span class="h-hand h2">Semana de Lukas</span><span class="chip on">16–20 jun</span></div>
+            <div class="cal" id="cal-alumno"></div>
+            <div class="note">Cada bloque indica el aula y el profe; toca para ver detalle o avisar de una falta</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="tweak-root"></div>
+
+<!-- React + Babel for the Tweaks panel only -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script>
+  // ---- tab + role switching ----
+  function activateTab(btn){
+    const group = btn.closest('.tabs');
+    [...group.querySelectorAll('.tab')].forEach(t => t.setAttribute('aria-selected', t===btn));
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id===btn.dataset.target));
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  document.querySelectorAll('.tabs').forEach(group => {
+    group.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if(b) activateTab(b); });
+  });
+  const rolectl = document.getElementById('rolectl');
+  rolectl.addEventListener('click', (e) => {
+    const b = e.target.closest('.roleb'); if(!b) return;
+    [...rolectl.children].forEach(x => x.classList.toggle('on', x===b));
+    document.body.dataset.role = b.dataset.role;
+    activateTab(document.querySelector('.tabs[data-role="'+b.dataset.role+'"] .tab'));
+  });
+
+  // ---- weekly schedule grids ----
+  const DAYS = ['','Lun','Mar','Mié','Jue','Vie'];
+  const HOURS = ['9','10','11','12','13','16','17','18'];
+  function buildCal(el, blocks, dashed){
+    el.style.gridTemplateColumns = '46px repeat(5,1fr)';
+    let html = '<div class="th"></div>' + DAYS.slice(1).map(d=>`<div class="th">${d}</div>`).join('');
+    HOURS.forEach((h,r)=>{
+      html += `<div class="cell hh">${h}h</div>`;
+      for(let c=1;c<=5;c++){
+        const key = c+'-'+r;
+        const b = blocks[key];
+        if(b){ html += `<div class="cell"><div class="blk ${b.k}">${b.t}</div></div>`; }
+        else if(dashed && dashed.includes(key)){ html += `<div class="cell"><div class="blk" style="border-style:dashed;background:transparent;height:100%;"></div></div>`; }
+        else { html += '<div class="cell"></div>'; }
+      }
+    });
+    el.innerHTML = html;
+  }
+  buildCal(document.getElementById('cal-week'), {
+    '1-1':{k:'a',t:'Violín G3'}, '1-6':{k:'a',t:'Violín G1'},
+    '2-1':{k:'a',t:'Violín G3'}, '2-3':{k:'b',t:'Cámara'}, '2-6':{k:'a',t:'Violín G1'},
+    '3-2':{k:'c',t:'Audición'}, '3-5':{k:'d',t:'Ensayo'},
+    '4-1':{k:'a',t:'Violín G3'}, '4-3':{k:'b',t:'Cámara'},
+    '5-4':{k:'d',t:'Reserva'}, '5-6':{k:'a',t:'Violín G1'}
+  });
+  buildCal(document.getElementById('cal-compare'), {
+    '1-1':{k:'a',t:'Yo·Violín'}, '2-3':{k:'b',t:'J.Pérez'}, '4-1':{k:'a',t:'Yo·Violín'}, '3-5':{k:'c',t:'L.Sanz'}
+  }, ['2-5','4-5','1-6','5-3']);
+  buildCal(document.getElementById('cal-alumno'), {
+    '2-6':{k:'a',t:'Violín·Mitte'}, '4-6':{k:'a',t:'Violín·Mitte'}
+  });
+
+  // ---- reservar slot grid ----
+  const sg = document.getElementById('slot-grid');
+  const SLOTS = [['09:00','busy'],['10:00','busy'],['11:00','free'],['12:00','free'],['13:00','busy'],['16:00','sel'],['17:00','free'],['18:00','free']];
+  sg.innerHTML = SLOTS.map(([h,s])=>{
+    const cls = s==='free' ? 'chip free' : s==='busy' ? 'chip busy' : 'chip on';
+    const lab = s==='free' ? 'Libre' : s==='busy' ? 'Ocupado' : 'Seleccionado';
+    return `<div class="rowx center" style="gap:10px;"><b class="lbl" style="width:50px;">${h}</b><div class="${cls}" style="flex:1; border-radius:8px; justify-content:flex-start;">${lab}</div></div>`;
+  }).join('');
+</script>
+
+<script type="text/babel">
+  const { useEffect } = React;
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#e0982f",
+    "fontStyle": "hand",
+    "sketch": true,
+    "grid": true
+  }/*EDITMODE-END*/;
+
+  const ACCENTS = {
+    "#e0982f": "#b06f12", // ámbar
+    "#3f7fd6": "#235ba6", // azul
+    "#3f9d6b": "#256f47", // verde
+    "#cf6a52": "#a3432e"  // teja
+  };
+
+  function App(){
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    useEffect(()=>{
+      const root = document.documentElement.style;
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-ink', ACCENTS[t.accent] || '#b06f12');
+      document.body.dataset.font = t.fontStyle;
+      document.body.dataset.sketch = t.sketch ? 'on' : 'off';
+      document.body.dataset.grid = t.grid ? 'on' : 'off';
+    }, [t]);
+
+    return (
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Estilo del boceto" />
+        <TweakColor label="Acento" value={t.accent}
+          options={Object.keys(ACCENTS)}
+          onChange={(v)=>setTweak('accent', v)} />
+        <TweakRadio label="Letra" value={t.fontStyle}
+          options={['hand','clean']}
+          onChange={(v)=>setTweak('fontStyle', v)} />
+        <TweakToggle label="Bordes a mano" value={t.sketch}
+          onChange={(v)=>setTweak('sketch', v)} />
+        <TweakToggle label="Papel cuadriculado" value={t.grid}
+          onChange={(v)=>setTweak('grid', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('tweak-root')).render(<App/>);
+</script>
+
+</body>
+</html>
