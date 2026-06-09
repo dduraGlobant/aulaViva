@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  TEACHER
+  FAMILY
+  ADMIN
+}
+
+enum RoomType {
+  MUSIC_SCHOOL
+  REGULAR_SCHOOL
+  CONCERT_HALL
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  MORE_INFO
+}
+
+enum AuditionStatus {
+  PROPOSED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  role      Role     @default(TEACHER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teacher Teacher?
+  family  Family?
+}
+
+model Teacher {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  photoUrl    String?
+  instrument  String
+  speciality  String?
+  methodology String[] // Suzuki, Tradicional
+  modality    String[] // Presencial, Online
+  format      String[] // Individual, Grupo
+  subjects    String[] // Violín G1, Violín G3, etc.
+  zones       String[] // Berlin districts
+  material    String?
+  weeklyHours Float?
+  bio         String?
+
+  schedules  ClassSchedule[]
+  bookings   Booking[]
+  requests   Request[]
+  auditions  Audition[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+}
+
+model Family {
+  id     String  @id @default(cuid())
+  userId String  @unique
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+  phone  String?
+
+  students  Student[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Student {
+  id            String  @id @default(cuid())
+  familyId      String
+  family        Family  @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  name          String
+  age           Int
+  instrument    String
+  experience    String // Ninguna, <1 año, 1-3 años
+  objective     String // Hobby, Examen, Profesional
+  preferredZone String
+  availability  String
+  photoConsent  Boolean @default(false)
+
+  requests       Request[]
+  auditions      Audition[]
+  classSchedules ClassSchedule[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Room {
+  id        String   @id @default(cuid())
+  name      String
+  type      RoomType
+  district  String
+  address   String?
+  capacity  Int?
+  equipment String[] // Piano, Atriles, etc.
+  photoUrl  String?
+
+  bookings   Booking[]
+  schedules  ClassSchedule[]
+  auditions  Audition[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+}
+
+model Booking {
+  id        String   @id @default(cuid())
+  teacherId String
+  teacher   Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id])
+  date      DateTime @db.Date
+  startTime String
+  endTime   String
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ClassSchedule {
+  id        String   @id @default(cuid())
+  teacherId String
+  teacher   Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  studentId String?
+  student   Student? @relation(fields: [studentId], references: [id])
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id])
+  subject   String
+  dayOfWeek Int // 0=Mon ... 4=Fri
+  startTime String
+  endTime   String
+  colorCode String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Request {
+  id        String        @id @default(cuid())
+  studentId String
+  student   Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacherId String
+  teacher   Teacher       @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  status    RequestStatus @default(PENDING)
+  message   String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  audition Audition?
+}
+
+model Audition {
+  id           String         @id @default(cuid())
+  requestId    String         @unique
+  request      Request        @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  teacherId    String
+  teacher      Teacher        @relation(fields: [teacherId], references: [id])
+  studentId    String
+  student      Student        @relation(fields: [studentId], references: [id])
+  roomId       String?
+  room         Room?          @relation(fields: [roomId], references: [id])
+  proposedDate DateTime?      @db.Date
+  startTime    String?
+  status       AuditionStatus @default(PROPOSED)
+  level        String?
+  methodology  String?
+  notes        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
